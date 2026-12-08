@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#16171e">
-  <meta name="description" content="Khonsu is a native macOS app for running and scheduling commands, scripts, and AI prompts. Learn how to create a task, check its output, and reuse agent prompts.">
+  <meta name="description" content="Khonsu is a native macOS app for running and scheduling commands, scripts, and AI prompts. Run your first task, inspect its output, and review verified patches from the optional Swift fleet.">
   <title>Khonsu · Schedule the work you repeat on macOS</title>
   <style>
     :root {
@@ -144,8 +144,9 @@
     <div class="shell">
       <a class="wordmark" href="./"><span class="moon" aria-hidden="true"></span>Khonsu</a>
       <nav aria-label="Main navigation">
-        <a href="#quickstart">How it works</a>
+        <a href="#quickstart">Quickstart</a>
         <a href="#agents">Agents</a>
+        <a href="#fleet">Swift fleet</a>
         <a href="docs/tutorial/">Tutorials</a>
       </nav>
     </div>
@@ -155,10 +156,10 @@
     <section class="hero" aria-labelledby="page-title">
       <div>
         <p class="platform">Native app for macOS 14 and later</p>
-        <h1 id="page-title">Schedule the work you repeat.</h1>
-        <p class="hero-copy">Run a command, script, or AI prompt on demand or on a schedule. See when it ran, what it produced, and what needs attention.</p>
+        <h1 id="page-title">Schedule tasks on your Mac.</h1>
+        <p class="hero-copy">Run commands, scripts, and coding agents on demand or on a schedule. Read the output when you return, and review agent edits in an isolated Git worktree.</p>
         <div class="actions">
-          <a class="primary" href="docs/tutorial/">Open the tutorials</a>
+          <a class="primary" href="#quickstart">Run your first task</a>
           <a href="https://github.com/dotcommander/khonsu/releases">Releases (access required)</a>
         </div>
       </div>
@@ -169,16 +170,16 @@
     </section>
 
     <section class="section" id="quickstart" aria-labelledby="quickstart-title">
-      <h2 id="quickstart-title">From the first run to a daily schedule</h2>
-      <p class="section-intro">Start with <strong>Run an Example</strong> to see a local task produce a short text report. Then try a task of your own.</p>
+      <h2 id="quickstart-title">Run a command and inspect its output</h2>
+      <p class="section-intro">Try <code>/bin/pwd</code> to see which folder Khonsu uses when it starts a task.</p>
       <ol class="steps" role="list">
         <li>
           <h3>Create a task</h3>
-          <p>Click <strong>New Task</strong> and choose <strong>Command</strong>, <strong>Script</strong>, or <strong>AI Prompt</strong>. Save it as <strong>On demand</strong> to try it manually.</p>
+          <p>Choose <strong>New Task → Command</strong>. Name it <code>show-workdir</code>, enter <code>/bin/pwd</code>, choose your project folder, and save it as <strong>On demand</strong>.</p>
         </li>
         <li>
           <h3>Check what happened</h3>
-          <p>Click <strong>Run</strong>. Open <strong>Overview</strong> for the outcome, <strong>Logs</strong> for output and errors, and <strong>History</strong> for previous runs.</p>
+          <p>Complete any approval shown and click <strong>Run</strong>. Open <strong>Logs</strong> to see your project folder in the output. <strong>History</strong> keeps the run and its exit status.</p>
         </li>
         <li>
           <h3>Set a schedule</h3>
@@ -200,6 +201,20 @@
       </figure>
     </section>
 
+    <section class="section split" id="fleet" aria-labelledby="fleet-title">
+      <div class="text-flow">
+        <h2 id="fleet-title">Review patches from the Swift fleet</h2>
+        <p>The optional fleet checks up to two repositories per six-hour slot, one at a time. Pi audits each checkout and hands confirmed findings to the fixer. An audit with only inferred findings finishes without a fixer call.</p>
+        <p>After a quota interruption, the next eligible attempt reuses completed audits and restores partial edits. A finished patch goes through one repository check before it reaches <strong>Pending Review</strong>.</p>
+      </div>
+      <div class="text-flow">
+        <h3>Inspect the rotation</h3>
+        <p>On a Mac with the fleet configured, check the next slot and the worker’s run history.</p>
+        <pre><code>khonsu explain zai-swift-fleet-six-hour-rotation --json
+khonsu status zai-fleet-swift-audit-fix --json</code></pre>
+      </div>
+    </section>
+
     <section class="section utility" id="guardrails" aria-label="Additional tools">
       <div class="text-flow">
         <h2>Options for bigger workflows</h2>
@@ -211,11 +226,10 @@
       </div>
       <div class="text-flow">
         <h2>Use the companion CLI</h2>
-        <p>With Khonsu running and its CLI installed, try these commands after <a href="docs/tutorial/#command">creating the <code>hello-khonsu</code> task</a>.</p>
+        <p>With Khonsu running and its CLI installed, inspect the <a href="#quickstart"><code>show-workdir</code> task you created above</a>.</p>
         <pre><code>khonsu list
-khonsu run --wait hello-khonsu
-khonsu status hello-khonsu
-khonsu logs hello-khonsu --tail 20</code></pre>
+khonsu status show-workdir
+khonsu logs show-workdir --tail 20</code></pre>
       </div>
     </section>
 
